@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DRAPE — Pakistani Streetwear</title>
+
+<meta
+  name="description"
+  content="DRAPE — oversized Pakistani streetwear. Baggy shirts, relaxed trousers and everyday essentials."
+>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+  rel="stylesheet"
+>
+
+<style>
+
+:root {
+    --black: #080808;
+    --dark: #101010;
+    --card: #151515;
+    --white: #f5f5f0;
+    --muted: #8d8d8d;
+    --line: #292929;
+    --accent: #d9ff3f;
+    --green: #25d366;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: "DM Sans", sans-serif;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+/* NAV */
+
+.nav {
+    height: 76px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,8,8,.94);
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: "Space Grotesk";
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    color: #888;
+    font-size: 13px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+
+/* HERO */
+
+.hero {
+    min-height: 700px;
+    padding: 60px 6%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+.hero h1 {
+    font-family: "Space Grotesk";
+    font-size: clamp(65px, 9vw, 125px);
+    line-height: .84;
+    letter-spacing: -7px;
+}
+
+.hero h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1px #eee;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 470px;
+    line-height: 1.7;
+    margin: 30px 0;
+}
+
+.primary {
+    border: 0;
+    background: var(--accent);
+    color: #000;
+    padding: 15px 25px;
+    font-weight: 700;
+}
+
+.primary:hover {
+    background: white;
+}
+
+.hero-image {
+    height: 600px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* SHOP */
+
+.shop {
+    padding: 100px 6%;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 35px;
+}
+
+.section-header h2 {
+    font-family: "Space Grotesk";
+    font-size: clamp(45px, 6vw, 75px);
+    letter-spacing: -4px;
+}
+
+.section-header p {
+    max-width: 380px;
+    color: #777;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.filter {
+    background: transparent;
+    color: #888;
+    border: 1px solid var(--line);
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 11px;
+}
+
+.filter.active,
+.filter:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+}
+
+
+/* PRODUCTS */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.product {
+    background: var(--card);
+    border: 1px solid #202020;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    border-color: #444;
+}
+
+.product-image {
+    height: 390px;
+    position: relative;
+    overflow: hidden;
+    background: #111;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.product:hover img {
+    transform: scale(1.04);
+}
+
+.badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: var(--accent);
+    color: #000;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 800;
+    z-index: 2;
+}
+
+.product-info {
+    padding: 18px;
+}
+
+.category {
+    color: #666;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+}
+
+.product-name {
+    font-family: "Space Grotesk";
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price {
+    font-weight: 700;
+}
+
+.add {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #333;
+    background: #111;
+    color: white;
+    border-radius: 50%;
+}
+
+.product:hover .add {
+    background: var(--accent);
+    color: #000;
+}
+
+
+/* FEATURES */
+
+.features {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.feature {
+    padding: 40px 30px;
+    border-right: 1px solid var(--line);
+}
+
+.feature:last-child {
+    border-right: 0;
+}
+
+.feature-number {
+    color: var(--accent);
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.feature h3 {
+    font-family: "Space Grotesk";
+    margin-bottom: 10px;
+}
+
+.feature p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 13px;
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 60px 6%;
+}
+
+.footer-logo {
+    font-family: "Space Grotesk";
+    font-size: 55px;
+    font-weight: 700;
+    letter-spacing: -4px;
+}
+
+.footer-logo span {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    margin-top: 45px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: #555;
+    font-size: 11px;
+}
+
+
+/* MODAL */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.82);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.overlay.open {
+    display: flex;
+}
+
+.modal {
+    width: min(900px, 100%);
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #111;
+    border: 1px solid #333;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+}
+
+.modal-image {
+    min-height: 600px;
+}
+
+.modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-content {
+    padding: 40px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    z-index: 5;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #000;
+    border: 1px solid #444;
+    color: white;
+    font-size: 20px;
+}
+
+.modal-category {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.modal h2 {
+    font-family: "Space Grotesk";
+    font-size: 37px;
+    letter-spacing: -2px;
+    margin-bottom: 10px;
+}
+
+.modal-price {
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.description {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.label {
+    color: #777;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.sizes {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 25px;
+}
+
+.size {
+    width: 48px;
+    height: 43px;
+    border: 1px solid #333;
+    background: #171717;
+    color: #aaa;
+}
+
+.size.selected,
+.size:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #000;
+}
+
+.quantity {
+    display: flex;
+    width: 125px;
+    height: 43px;
+    border: 1px solid #333;
+    margin-bottom: 25px;
+}
+
+.quantity button {
+    width: 40px;
+    border: 0;
+    background: #171717;
+    color: white;
+}
+
+.quantity input {
+    width: 45px;
+    text-align: center;
+    border: 0;
+    background: #111;
+    color: white;
+}
+
+.fields {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.fields input,
+.fields textarea {
+    width: 100%;
+    border: 1px solid #292929;
+    background: #171717;
+    color: white;
+    padding: 12px;
+    outline: none;
+}
+
+.fields textarea {
+    height: 75px;
+    resize: none;
+}
+
+.fields input:focus,
+.fields textarea:focus {
+    border-color: var(--accent);
+}
+
+.whatsapp {
+    width: 100%;
+    padding: 16px;
+    border: 0;
+    background: var(--green);
+    color: #000;
+    font-weight: 800;
+}
+
+.note {
+    color: #555;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+
+/* LOADING */
+
+.loading {
+    grid-column: 1 / -1;
+    padding: 70px;
+    text-align: center;
+    color: #555;
+}
+
+.error {
+    grid-column: 1 / -1;
+    padding: 50px;
+    border: 1px solid #442222;
+    color: #ff7777;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature:nth-child(2) {
+        border-right: 0;
+    }
+
+    .feature:nth-child(-n+2) {
+        border-bottom: 1px solid var(--line);
+    }
+
+    .modal {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-image {
+        height: 350px;
+        min-height: 350px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .nav {
+        padding: 0 20px;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero h1 {
+        font-size: 65px;
+        letter-spacing: -4px;
+    }
+
+    .hero-image {
+        height: 430px;
+    }
+
+    .shop {
+        padding: 70px 20px;
+    }
+
+    .section-header {
+        display: block;
+    }
+
+    .section-header p {
+        margin-top: 15px;
+    }
+
+    .products {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .product-image {
+        height: 270px;
+    }
+
+    .product-info {
+        padding: 13px;
+    }
+
+    .product-name {
+        font-size: 14px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .feature {
+        border-right: 0 !important;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .modal-content {
+        padding: 25px;
+    }
+
+    .modal h2 {
+        font-size: 30px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<header class="nav">
+
+    <a href="#" class="logo">
+        DRA<span>P</span>E
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="#shop">SHOP</a>
+
+        <a href="#about">ABOUT</a>
+
+        <a href="#footer">CONTACT</a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div>
+
+        <div class="eyebrow">
+            PAKISTAN · STREETWEAR · 2026
+        </div>
+
+        <h1>
+            WEAR<br>
+            IT <span>LOOSE.</span>
+        </h1>
+
+        <p>
+            Oversized silhouettes, relaxed trousers and heavyweight
+            essentials made for Pakistan's streets.
+        </p>
+
+        <button
+            class="primary"
+            onclick="document.getElementById('shop').scrollIntoView()"
+        >
+            SHOP THE DROP →
+        </button>
+
+    </div>
+
+
+    <div class="hero-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85"
+            alt="DRAPE streetwear"
+        >
+
+    </div>
+
+</section>
+
+
+<!-- SHOP -->
+
+<section class="shop" id="shop">
+
+    <div class="section-header">
+
+        <div>
+
+            <div class="eyebrow">
+                THE COLLECTION
+            </div>
+
+            <h2>
+                THE DROP.
+            </h2>
+
+        </div>
+
+        <p>
+            Relaxed silhouettes designed around oversized
+            proportions, comfort and everyday wear.
+        </p>
+
+    </div>
+
+
+    <div class="filters">
+
+        <button
+            class="filter active"
+            data-category="all"
+            onclick="setFilter('all', this)"
+        >
+            ALL
+        </button>
+
+        <button
+            class="filter"
+            data-category="shirts"
+            onclick="setFilter('shirts', this)"
+        >
+            SHIRTS
+        </button>
+
+        <button
+            class="filter"
+            data-category="trousers"
+            onclick="setFilter('trousers', this)"
+        >
+            TROUSERS
+        </button>
+
+    </div>
+
+
+    <div id="products" class="products">
+
+        <div class="loading">
+            Loading DRAPE collection...
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features">
+
+    <div class="feature">
+
+        <div class="feature-number">
+            01
+        </div>
+
+        <h3>
+            RELAXED FIT
+        </h3>
+
+        <p>
+            Oversized proportions designed for the DRAPE silhouette.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-number">
+            02
+        </div>
+
+        <h3>
+            PAKISTAN READY
+        </h3>
+
+        <p>
+            Comfortable everyday pieces designed with local weather
+            and lifestyle in mind.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-number">
+            03
+        </div>
+
+        <h3>
+            WHATSAPP ORDERS
+        </h3>
+
+        <p>
+            Choose your product and size, then order directly through
+            WhatsApp.
+        </p>
+
+    </div>
+
+
+    <div class="feature">
+
+        <div class="feature-number">
+            04
+        </div>
+
+        <h3>
+            EASY EXCHANGE
+        </h3>
+
+        <p>
+            Contact DRAPE if your size isn't right.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section
+    id="about"
+    style="padding:110px 6%;display:grid;grid-template-columns:1fr 1fr;gap:70px;"
+>
+
+    <div>
+
+        <div class="eyebrow">
+            ABOUT DRAPE
+        </div>
+
+        <h2
+            style="
+            font-family:'Space Grotesk';
+            font-size:clamp(45px,6vw,80px);
+            letter-spacing:-5px;
+            line-height:.9;
+            "
+        >
+            FIT SHOULD<br>
+            FEEL <span style="color:var(--accent)">FREE.</span>
+        </h2>
+
+    </div>
+
+
+    <div
+        style="
+        color:#777;
+        line-height:1.8;
+        padding-top:15px;
+        "
+    >
+
+        <p>
+            DRAPE is a Pakistani streetwear label built around one idea:
+            clothes should move with you.
+        </p>
+
+        <br>
+
+        <p>
+            Oversized shirts. Baggy trousers. Clean silhouettes.
+            No unnecessary rules.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer id="footer">
+
+    <div class="footer-logo">
+        DRA<span>P</span>E
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 DRAPE — MADE FOR PAKISTAN.
+    </div>
+
+</footer>
+
+
+<!-- PRODUCT MODAL -->
+
+<div
+    id="overlay"
+    class="overlay"
+    onclick="closeIfOutside(event)"
+>
+
+    <div class="modal">
+
+        <button
+            class="close"
+            onclick="closeModal()"
+        >
+            ×
+        </button>
+
+
+        <div class="modal-image">
+
+            <img
+                id="modalImage"
+                src=""
+                alt=""
+            >
+
+        </div>
+
+
+        <div class="modal-content">
+
+            <div
+                id="modalCategory"
+                class="modal-category"
+            >
+                SHIRT
+            </div>
+
+
+            <h2 id="modalName">
+                Product
+            </h2>
+
+
+            <div
+                id="modalPrice"
+                class="modal-price"
+            >
+                Rs. 0
+            </div>
+
+
+            <p
+                id="modalDescription"
+                class="description"
+            >
+            </p>
+
+
+            <div class="label">
+                SELECT SIZE
+            </div>
+
+
+            <div
+                id="sizes"
+                class="sizes"
+            >
+            </div>
+
+
+            <div class="label">
+                QUANTITY
+            </div>
+
+
+            <div class="quantity">
+
+                <button onclick="changeQuantity(-1)">
+                    −
+                </button>
+
+                <input
+                    id="quantity"
+                    value="1"
+                    readonly
+                >
+
+                <button onclick="changeQuantity(1)">
+                    +
+                </button>
+
+            </div>
+
+
+            <div class="label">
+                YOUR DETAILS
+            </div>
+
+
+            <div class="fields">
+
+                <input
+                    id="customerName"
+                    type="text"
+                    placeholder="Full name"
+                >
+
+                <input
+                    id="customerPhone"
+                    type="tel"
+                    placeholder="Phone number"
+                >
+
+                <textarea
+                    id="customerAddress"
+                    placeholder="Delivery address"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                class="whatsapp"
+                onclick="orderWhatsApp()"
+            >
+                ORDER VIA WHATSAPP
+            </button>
+
+
+            <div class="note">
+                Your order details will be prepared and opened
+                in WhatsApp for confirmation.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/*
+============================================================
+DRAPE — SUPABASE CONFIGURATION
+============================================================
+
+IMPORTANT:
+
+Replace the two values below with the PUBLIC credentials
+from your Supabase project.
+
+DO NOT put your Supabase service-role / secret key here.
+
+The publishable/anon key is designed for frontend use when
+Row Level Security is configured correctly.
+============================================================
+*/
+
+
+const SUPABASE_URL =
+    "https://rzcjidipyjtxnroysaxl.supabase.co/rest/v1/";
+
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_uPFOeMQ_niYXSdbS0zBXug_PztfCb-_";
+
+
+/*
+============================================================
+WHATSAPP
+============================================================
+
+Use the number WITHOUT +, spaces or dashes.
+
+Example:
+
+923001234567
+*/
+
+const WHATSAPP_NUMBER =
+    "923001234567";
+
+
+/*
+============================================================
+SUPABASE CLIENT
+============================================================
+*/
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+/*
+============================================================
+STATE
+============================================================
+*/
+
+let allProducts = [];
+
+let currentProduct = null;
+
+let selectedSize = null;
+
+let quantity = 1;
+
+let currentFilter = "all";
+
+
+/*
+============================================================
+LOAD PRODUCTS
+============================================================
+*/
+
+async function loadProducts() {
+
+    const container =
+        document.getElementById("products");
+
+
+    container.innerHTML = `
+        <div class="loading">
+            Loading DRAPE collection...
+        </div>
+    `;
+
+
+    const { data, error } =
+        await supabaseClient
+            .from("products")
+            .select(`
+                id,
+                name,
+                description,
+                price,
+                category,
+                image_url,
+                badge,
+                active,
+                product_sizes (
+                    size,
+                    stock
+                )
+            `)
+            .eq("active", true)
+            .order("created_at", {
+                ascending: false
+            });
+
+
+    if (error) {
+
+        console.error(error);
+
+        container.innerHTML = `
+            <div class="error">
+                Unable to load the DRAPE collection.
+                Please try again later.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    allProducts = data || [];
+
+    renderProducts();
+
+}
+
+
+/*
+============================================================
+RENDER PRODUCTS
+============================================================
+*/
+
+function renderProducts() {
+
+    const container =
+        document.getElementById("products");
+
+
+    let products =
+        currentFilter === "all"
+        ? allProducts
+        : allProducts.filter(
+            product =>
+                product.category === currentFilter
+        );
+
+
+    if (!products.length) {
+
+        container.innerHTML = `
+            <div class="loading">
+                No products available yet.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        products.map(product => `
+
+            <article
+                class="product"
+                onclick="openProduct('${product.id}')"
+            >
+
+                <div class="product-image">
+
+                    ${
+                        product.badge
+                        ? `
+                            <div class="badge">
+                                ${escapeHtml(product.badge)}
+                            </div>
+                          `
+                        : ""
+                    }
+
+                    <img
+                        src="${escapeHtml(product.image_url || "")}"
+                        alt="${escapeHtml(product.name)}"
+                        loading="lazy"
+                    >
+
+                </div>
+
+
+                <div class="product-info">
+
+                    <div class="category">
+                        ${escapeHtml(product.category)}
+                    </div>
+
+
+                    <div class="product-name">
+                        ${escapeHtml(product.name)}
+                    </div>
+
+
+                    <div class="product-bottom">
+
+                        <div class="price">
+                            Rs.
+                            ${Number(product.price).toLocaleString("en-PK")}
+                        </div>
+
+
+                        <button
+                            class="add"
+                            onclick="
+                                event.stopPropagation();
+                                openProduct('${product.id}');
+                            "
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        `).join("");
+
+}
+
+
+/*
+============================================================
+FILTER
+============================================================
+*/
+
+function setFilter(category, button) {
+
+    currentFilter = category;
+
+
+    document
+        .querySelectorAll(".filter")
+        .forEach(
+            item => item.classList.remove("active")
+        );
+
+
+    button.classList.add("active");
+
+
+    renderProducts();
+
+}
+
+
+/*
+============================================================
+OPEN PRODUCT
+============================================================
+*/
+
+function openProduct(id) {
+
+    currentProduct =
+        allProducts.find(
+            product => product.id === id
+        );
+
+
+    if (!currentProduct) {
+        return;
+    }
+
+
+    selectedSize = null;
+
+    quantity = 1;
+
+
+    document.getElementById("quantity").value =
+        quantity;
+
+
+    document.getElementById("modalImage").src =
+        currentProduct.image_url || "";
+
+
+    document.getElementById("modalImage").alt =
+        currentProduct.name;
+
+
+    document.getElementById("modalName").textContent =
+        currentProduct.name;
+
+
+    document.getElementById("modalCategory").textContent =
+        currentProduct.category.toUpperCase();
+
+
+    document.getElementById("modalPrice").textContent =
+        "Rs. " +
+        Number(
+            currentProduct.price
+        ).toLocaleString("en-PK");
+
+
+    document.getElementById("modalDescription").textContent =
+        currentProduct.description || "";
+
+
+    renderSizes();
+
+
+    document
+        .getElementById("overlay")
+        .classList.add("open");
+
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+/*
+============================================================
+RENDER SIZES
+============================================================
+*/
+
+function renderSizes() {
+
+    const container =
+        document.getElementById("sizes");
+
+
+    const sizes =
+        currentProduct.product_sizes || [];
+
+
+    if (!sizes.length) {
+
+        container.innerHTML = `
+            <div style="color:#666;font-size:12px;">
+                No sizes currently available.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        sizes.map(item => {
+
+            const outOfStock =
+                Number(item.stock) <= 0;
+
+
+            return `
+
+                <button
+                    class="size"
+                    ${outOfStock ? "disabled" : ""}
+                    onclick="
+                        selectSize('${item.size}', this)
+                    "
+                    style="
+                        ${
+                            outOfStock
+                            ? `
+                                opacity:.35;
+                                cursor:not-allowed;
+                              `
+                            : ""
+                        }
+                    "
+                >
+
+                    ${item.size}
+
+                </button>
+
+            `;
+
+        }).join("");
+
+}
+
+
+/*
+============================================================
+SELECT SIZE
+============================================================
+*/
+
+function selectSize(size, button) {
+
+    selectedSize = size;
+
+
+    document
+        .querySelectorAll(".size")
+        .forEach(
+            item => item.classList.remove("selected")
+        );
+
+
+    button.classList.add("selected");
+
+}
+
+
+/*
+============================================================
+QUANTITY
+============================================================
+*/
+
+function changeQuantity(amount) {
+
+    quantity += amount;
+
+
+    if (quantity < 1) {
+        quantity = 1;
+    }
+
+
+    if (quantity > 10) {
+        quantity = 10;
+    }
+
+
+    document.getElementById("quantity").value =
+        quantity;
+
+}
+
+
+/*
+============================================================
+CLOSE MODAL
+============================================================
+*/
+
+function closeModal() {
+
+    document
+        .getElementById("overlay")
+        .classList.remove("open");
+
+
+    document.body.style.overflow = "";
+
+}
+
+
+function closeIfOutside(event) {
+
+    if (
+        event.target ===
+        document.getElementById("overlay")
+    ) {
+        closeModal();
+    }
+
+}
+
+
+/*
+============================================================
+WHATSAPP ORDER
+============================================================
+*/
+
+function orderWhatsApp() {
+
+    if (!currentProduct) {
+        return;
+    }
+
+
+    if (!selectedSize) {
+
+        alert("Please select a size.");
+
+        return;
+    }
+
+
+    const name =
+        document
+            .getElementById("customerName")
+            .value
+            .trim();
+
+
+    const phone =
+        document
+            .getElementById("customerPhone")
+            .value
+            .trim();
+
+
+    const address =
+        document
+            .getElementById("customerAddress")
+            .value
+            .trim();
+
+
+    if (!name || !phone || !address) {
+
+        alert(
+            "Please enter your name, phone number and address."
+        );
+
+        return;
+    }
+
+
+    const total =
+        Number(currentProduct.price) *
+        quantity;
+
+
+    const message =
+
+`*DRAPE — NEW ORDER*
+
+Product: ${currentProduct.name}
+
+Size: ${selectedSize}
+
+Quantity: ${quantity}
+
+Price: Rs. ${Number(currentProduct.price).toLocaleString("en-PK")}
+
+Total: Rs. ${total.toLocaleString("en-PK")}
+
+*CUSTOMER*
+
+Name: ${name}
+
+Phone: ${phone}
+
+Address: ${address}
+
+Please confirm my DRAPE order.`;
+
+
+    const url =
+        "https://wa.me/" +
+        WHATSAPP_NUMBER +
+        "?text=" +
+        encodeURIComponent(message);
+
+
+    window.open(
+        url,
+        "_blank"
+    );
+
+}
+
+
+/*
+============================================================
+BASIC HTML ESCAPING
+============================================================
+*/
+
+function escapeHtml(value) {
+
+    if (value === null || value === undefined) {
+        return "";
+    }
+
+
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+}
+
+
+/*
+============================================================
+START
+============================================================
+*/
+
+loadProducts();
+
+</script>
+
+</body>
+</html>
